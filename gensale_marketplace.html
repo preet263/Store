@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>GenSale — Digital Marketplace</title>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel2:#172338;--line:#263650;--text:#edf4ff;--muted:#91a3bd;--blue:#4c8dff;--cyan:#36d6d0;--danger:#ff647c;--good:#5bdfa2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}
+header{height:70px;position:sticky;top:0;z-index:30;background:#0b1220ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1200px)/2));gap:18px}
+.brand{font-size:23px;font-weight:850;letter-spacing:-1px;white-space:nowrap}.brand span{color:var(--cyan)}.nav{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.nav button,.mobile-nav button{background:transparent;color:var(--muted);padding:9px 11px;border-radius:10px}.nav button:hover,.nav button.active,.mobile-nav button:hover,.mobile-nav button.active{background:#1b2b45;color:white}.header-actions{display:flex;gap:8px;align-items:center}
+.btn{background:var(--blue);color:white;padding:10px 15px;border-radius:10px;font-weight:700;transition:.15s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn.secondary{background:#1c2b43;color:#dce9ff;border:1px solid var(--line)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.btn.danger{background:#542536;color:#ffdce3}.btn.small{padding:7px 10px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+main{max-width:1200px;margin:auto;padding:30px 22px 80px;min-height:75vh}.view{display:none}.view.active{display:block}
+.hero{padding:65px 7%;border:1px solid #28466e;border-radius:24px;background:radial-gradient(circle at 80% 15%,#214d8d 0,transparent 35%),linear-gradient(120deg,#14243d,#0d1728 65%);display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center;overflow:hidden}
+.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-2px;margin:14px 0}.hero p{color:#b2c3dc;max-width:560px;font-size:17px}.hero-art{font-size:130px;text-align:center;filter:drop-shadow(0 15px 30px #0008)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 16px}.section-head h2{margin:0;font-size:25px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-3px);border-color:#4776b5}.product-art{height:145px;background:linear-gradient(135deg,#1b3152,#152036);display:grid;place-items:center;font-size:55px}.product-info{padding:15px}.product-info h3{margin:4px 0 5px;font-size:17px}.tag{display:inline-block;color:#9ec4ff;background:#1b3558;border-radius:20px;padding:4px 9px;font-size:11px}.price{font-size:20px;font-weight:850;margin:10px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.field{background:#0d1727;color:var(--text);border:1px solid var(--line);padding:12px 13px;border-radius:10px;width:100%;outline:none}.field:focus{border-color:var(--blue)}.toolbar .field{max-width:320px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.category{background:var(--panel);border:1px solid var(--line);padding:23px;border-radius:15px;text-align:left;color:var(--text);transition:.15s}.category:hover{border-color:var(--blue);transform:translateY(-2px)}.category b{display:block;font-size:17px;margin-top:8px}.category span{font-size:30px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:17px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-group label{display:block;color:#b8c7dc;font-size:13px;margin-bottom:6px}.form-group.full{grid-column:1/-1}.form-group textarea{min-height:95px;resize:vertical}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px}.stat strong{display:block;font-size:27px}.stat span{color:var(--muted);font-size:13px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:550px}th,td{text-align:left;padding:13px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.empty{text-align:center;padding:48px 15px;color:var(--muted)}.empty .emoji{font-size:48px}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:25px}.detail-art{min-height:320px;border-radius:18px;background:linear-gradient(135deg,#1c355a,#111b2d);display:grid;place-items:center;font-size:110px}
+footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var(--muted)}
+.mobile-nav{display:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eaf3ff;color:#102039;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px #0008;z-index:60;display:none;font-weight:700;max-width:calc(100% - 30px);text-align:center}
+.badge-good{color:var(--good)}.badge-warn{color:#ffd27b}.inline-actions{display:flex;gap:8px;flex-wrap:wrap}.hint{font-size:12px;color:var(--muted);margin-top:8px}.hidden{display:none!important}
+@media(max-width:900px){.nav{display:none}.mobile-nav{display:flex;overflow:auto;gap:4px;padding:8px 12px;background:#0b1220;border-bottom:1px solid var(--line);position:sticky;top:70px;z-index:29}.mobile-nav button{white-space:nowrap}.grid{grid-template-columns:repeat(2,1fr)}.category-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){header{padding:0 15px}.hero{grid-template-columns:1fr;padding:35px 25px}.hero-art{display:none}.grid{gap:10px}.product-art{height:110px}.product-info{padding:11px}.product-info h3{font-size:15px}.form-grid,.detail-layout,.stats{grid-template-columns:1fr}.form-group.full{grid-column:auto}main{padding:20px 14px 60px}.header-actions .btn{padding:8px 10px;font-size:13px}.section-head{align-items:start;flex-direction:column}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#" onclick="show('home');return false">Gen<span>Sale</span></a>
+  <nav class="nav" id="desktopNav">
+    <button data-view="home" onclick="show('home')">Home</button>
+    <button data-view="categories" onclick="show('categories')">Categories</button>
+    <button data-view="marketplace" onclick="show('marketplace')">Marketplace</button>
+    <button data-view="seller" onclick="show('seller')">Seller</button>
+  </nav>
+  <div class="header-actions">
+    <button class="btn secondary" onclick="show('cart')">Cart <span id="cartCount">0</span></button>
+    <button class="btn" onclick="show('auth')" id="accountBtn">Login</button>
+  </div>
+</header>
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <button data-view="home" onclick="show('home')">Home</button>
+  <button data-view="categories" onclick="show('categories')">Categories</button>
+  <button data-view="marketplace" onclick="show('marketplace')">Marketplace</button>
+  <button data-view="purchases" onclick="show('purchases')">Purchases</button>
+  <button data-view="seller" onclick="show('seller')">Seller</button>
+  <button data-view="admin" onclick="show('admin')">Admin</button>
+</nav>
+<main>
+<section class="view active" id="home">
+  <div class="hero"><div><div class="eyebrow">Your digital marketplace</div><h1>Discover. Create.<br><span style="color:var(--cyan)">Sell with GenSale.</span></h1><p>Find useful digital products, explore creator collections, and build your own storefront, all in one place.</p><div class="toolbar"><button class="btn" onclick="show('marketplace')">Explore marketplace →</button><button class="btn secondary" onclick="show('seller')">Start selling</button></div></div><div class="hero-art">🛍️</div></div>
+  <div class="section-head"><div><div class="eyebrow">Handpicked for you</div><h2>Featured products</h2></div><button class="btn ghost small" onclick="show('marketplace')">View all</button></div><div class="grid" id="featuredGrid"></div>
+  <div class="section-head"><h2>Browse categories</h2><button class="btn ghost small" onclick="show('categories')">All categories</button></div><div class="category-grid" id="homeCategories"></div>
+</section>
+<section class="view" id="categories"><div class="eyebrow">Explore collections</div><h1>Categories</h1><p class="muted">Find products by the things you love.</p><div class="category-grid" id="categoryGrid"></div></section>
+<section class="view" id="marketplace"><div class="eyebrow">The collection</div><h1>Marketplace</h1><p class="muted">Explore digital products from creators.</p><div class="toolbar"><input class="field" id="searchBox" placeholder="Search products..." oninput="renderMarketplace()"><select class="field" id="categoryFilter" onchange="renderMarketplace()" style="max-width:220px"><option value="">All categories</option><option>Templates</option><option>Videos</option><option>eBooks</option><option>Design</option><option>Other</option></select></div><div class="grid" id="marketGrid"></div></section>
+<section class="view" id="product"><button class="btn ghost small" onclick="show('marketplace')">← Back to marketplace</button><div id="productDetail" style="margin-top:20px"></div></section>
+<section class="view" id="cart"><div class="eyebrow">Your basket</div><h1>Shopping cart</h1><div id="cartContent"></div></section>
+<section class="view" id="checkout"><div class="eyebrow">Almost yours</div><h1>Checkout</h1><div id="checkoutContent"></div></section>
+<section class="view" id="auth"><div class="eyebrow">Welcome to GenSale</div><h1>Login / Signup</h1><div class="panel" style="max-width:560px"><p class="muted">This is a local demo account stored in this browser. Use the same email to sign in again.</p><div class="form-group"><label for="authName">Your name</label><input class="field" id="authName" placeholder="Your name" autocomplete="name"></div><div class="form-group" style="margin-top:12px"><label for="authEmail">Email</label><input class="field" id="authEmail" type="email" placeholder="you@example.com" autocomplete="email"></div><div class="toolbar"><button class="btn" onclick="login()">Continue / Sign up</button><button class="btn secondary" onclick="logout()">Logout</button></div><p class="muted" id="authStatus"></p></div></section>
+<section class="view" id="purchases"><div class="eyebrow">Your library</div><h1>My Purchases</h1><div id="purchaseContent"></div></section>
+<section class="view" id="seller"><div class="eyebrow">Creator workspace</div><h1>Seller Dashboard</h1><p class="muted" id="sellerWelcome">Sign in to manage your creator products.</p><div class="stats" id="sellerStats"></div><div class="section-head"><h2>Your products</h2><button class="btn" onclick="startAddProduct()">+ Add product</button></div><div id="sellerProducts"></div></section>
+<section class="view" id="addProduct"><div class="eyebrow">Creator tools</div><h1>Add a product</h1><div class="panel"><div class="form-grid"><div class="form-group full"><label for="newTitle">Product title</label><input class="field" id="newTitle" placeholder="e.g. Social media video bundle" maxlength="70"></div><div class="form-group"><label for="newCategory">Category</label><select class="field" id="newCategory"><option>Templates</option><option>Videos</option><option>eBooks</option><option>Design</option><option>Other</option></select></div><div class="form-group"><label for="newPrice">Price (₹)</label><input class="field" id="newPrice" type="number" min="0" max="100000" step="1" placeholder="99"></div><div class="form-group"><label for="newIcon">Icon / emoji</label><input class="field" id="newIcon" placeholder="🎬" maxlength="8"></div><div class="form-group full"><label for="newDescription">Description</label><textarea class="field" id="newDescription" placeholder="Describe what the buyer gets..." maxlength="500"></textarea></div></div><div class="toolbar"><button class="btn" onclick="addProduct()">Publish product</button><button class="btn secondary" onclick="show('seller')">Cancel</button></div></div></section>
+<section class="view" id="admin"><div class="eyebrow">Store overview</div><h1>Admin Panel</h1><p class="muted">Local demo controls only. This panel is not protected by secure server-side admin permissions.</p><div class="stats" id="adminStats"></div><div class="section-head"><h2>All products</h2></div><div id="adminProducts"></div><div class="section-head"><h2>Recent orders</h2></div><div id="adminOrders"></div></section>
+</main>
+<footer>© 2026 GenSale · A digital marketplace demo</footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const DEFAULT_PRODUCTS=[
+{id:1,title:"Creator Video Bundle",category:"Videos",price:149,icon:"🎬",description:"A starter collection of short-form video assets for content creators.",seller:"GenSale Studio",sellerEmail:"demo@gensale.local"},
+{id:2,title:"Social Media Templates",category:"Templates",price:99,icon:"📱",description:"Editable social post layouts to help organise your content.",seller:"Pixel Maker",sellerEmail:"demo@gensale.local"},
+{id:3,title:"Study Notes eBook",category:"eBooks",price:79,icon:"📚",description:"A neat digital study-notes pack for focused revision.",seller:"Study Corner",sellerEmail:"demo@gensale.local"},
+{id:4,title:"Minimal Logo Pack",category:"Design",price:129,icon:"🎨",description:"A collection of clean logo concepts for personal projects.",seller:"Design Hub",sellerEmail:"demo@gensale.local"},
+{id:5,title:"Reel Planning Kit",category:"Templates",price:59,icon:"🗓️",description:"Plan ideas, hooks and posting schedules in one simple kit.",seller:"GenSale Studio",sellerEmail:"demo@gensale.local"},
+{id:6,title:"Motion Backgrounds",category:"Videos",price:199,icon:"✨",description:"A bundle of abstract motion backgrounds for video projects.",seller:"Motion Lab",sellerEmail:"demo@gensale.local"},
+{id:7,title:"Beginner Guide",category:"eBooks",price:49,icon:"📖",description:"A beginner-friendly digital guide to getting started.",seller:"Learn Easy",sellerEmail:"demo@gensale.local"},
+{id:8,title:"Icon Collection",category:"Design",price:89,icon:"🧩",description:"A useful set of simple icons for digital projects.",seller:"Pixel Maker",sellerEmail:"demo@gensale.local"}
+];
+const CATEGORIES=[["🎬","Videos"],["📱","Templates"],["📚","eBooks"],["🎨","Design"],["🧩","Other"]];
+const STORAGE={products:"gensale_products_v2",cart:"gensale_cart_v2",orders:"gensale_orders_v2",user:"gensale_user_v2"};
+function readStore(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch(error){return fallback}}
+let products=readStore(STORAGE.products,DEFAULT_PRODUCTS);
+let cart=readStore(STORAGE.cart,[]);
+let orders=readStore(STORAGE.orders,[]);
+let user=readStore(STORAGE.user,null);
+let selectedProduct=null;
+if(!Array.isArray(products))products=DEFAULT_PRODUCTS.slice();
+if(!Array.isArray(cart))cart=[];
+if(!Array.isArray(orders))orders=[];
+function save(){try{localStorage.setItem(STORAGE.products,JSON.stringify(products));localStorage.setItem(STORAGE.cart,JSON.stringify(cart));localStorage.setItem(STORAGE.orders,JSON.stringify(orders));localStorage.setItem(STORAGE.user,JSON.stringify(user));}catch(e){toast("Could not save data in this browser.");}}
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(value){return "₹"+Number(value||0).toLocaleString("en-IN");}
+let toastTimer;
+function toast(message){const el=document.getElementById("toast");el.textContent=message;el.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display="none",2400);}
+function show(id){
+ const target=document.getElementById(id);if(!target)return;
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));target.classList.add("active");
+ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
+ if(id==="home")renderHome();
+ if(id==="marketplace")renderMarketplace();
+ if(id==="cart")renderCart();
+ if(id==="checkout")renderCheckout();
+ if(id==="purchases")renderPurchases();
+ if(id==="seller")renderSeller();
+ if(id==="admin")renderAdmin();
+ if(id==="auth")renderAuthStatus();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function productCard(p){return `<article class="product"><div class="product-art">${esc(p.icon||"📦")}</div><div class="product-info"><span class="tag">${esc(p.category)}</span><h3>${esc(p.title)}</h3><div class="muted" style="font-size:12px">by ${esc(p.seller||"Creator")}</div><div class="row"><div class="price">${money(p.price)}</div><button class="btn small" onclick="openProduct(${Number(p.id)})">View</button></div></div></article>`;}
+function renderHome(){
+ document.getElementById("featuredGrid").innerHTML=products.slice(0,4).map(productCard).join("")||emptyHTML("No products yet.");
+ document.getElementById("homeCategories").innerHTML=CATEGORIES.slice(0,4).map(c=>`<button class="category" onclick="filterCategory('${c[1]}')"><span>${c[0]}</span><b>${c[1]}</b></button>`).join("");
+ document.getElementById("categoryGrid").innerHTML=CATEGORIES.map(c=>`<button class="category" onclick="filterCategory('${c[1]}')"><span>${c[0]}</span><b>${c[1]}</b><small class="muted">Browse ${c[1].toLowerCase()}</small></button>`).join("");
+}
+function emptyHTML(message,emoji="📭"){return `<div class="empty" style="grid-column:1/-1"><div class="emoji">${emoji}</div>${esc(message)}</div>`;}
+function renderMarketplace(){
+ const q=(document.getElementById("searchBox")?.value||"").trim().toLowerCase();
+ const cat=document.getElementById("categoryFilter")?.value||"";
+ const list=products.filter(p=>(p.title+" "+p.description+" "+p.category+" "+p.seller).toLowerCase().includes(q)&&(!cat||p.category===cat));
+ document.getElementById("marketGrid").innerHTML=list.length?list.map(productCard).join(""):emptyHTML("No products found.","🔎");
+}
+function filterCategory(category){show("marketplace");document.getElementById("categoryFilter").value=category;renderMarketplace();}
+function openProduct(id){
+ selectedProduct=products.find(p=>Number(p.id)===Number(id));if(!selectedProduct){toast("Product not found.");return;}
+ const p=selectedProduct;
+ document.getElementById("productDetail").innerHTML=`<div class="detail-layout"><div class="detail-art">${esc(p.icon||"📦")}</div><div><span class="tag">${esc(p.category)}</span><h1>${esc(p.title)}</h1><p class="muted">Sold by ${esc(p.seller||"Creator")}</p><p>${esc(p.description)}</p><div class="price">${money(p.price)}</div><div class="inline-actions"><button class="btn" onclick="addToCart(${Number(p.id)})">Add to cart</button><button class="btn secondary" onclick="buyNow(${Number(p.id)})">Buy now</button></div></div></div>`;
+ show("product");
+}
+function addToCart(id){const p=products.find(x=>Number(x.id)===Number(id));if(!p){toast("Product not found.");return;}cart.push(Number(id));save();updateCartCount();toast("Added to cart.");}
+function buyNow(id){const p=products.find(x=>Number(x.id)===Number(id));if(!p){toast("Product not found.");return;}cart=[Number(id)];save();updateCartCount();show("checkout");}
+function cartItems(){return cart.map((id,index)=>({p:products.find(x=>Number(x.id)===Number(id)),index})).filter(x=>x.p);}
+function cartTotal(){return cartItems().reduce((sum,x)=>sum+Number(x.p.price||0),0);}
+function updateCartCount(){document.getElementById("cartCount").textContent=cart.length;}
+function renderCart(){
+ const el=document.getElementById("cartContent"),items=cartItems();
+ if(!items.length){el.innerHTML=`<div class="empty"><div class="emoji">🛒</div>Your cart is empty.<br><button class="btn" style="margin-top:15px" onclick="show('marketplace')">Explore products</button></div>`;updateCartCount();return;}
+ el.innerHTML=`<div class="panel"><div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Action</th></tr></thead><tbody>${items.map(({p,index})=>`<tr><td>${esc(p.icon||"📦")} ${esc(p.title)}</td><td>${money(p.price)}</td><td><button class="btn danger small" onclick="removeCart(${index})">Remove</button></td></tr>`).join("")}</tbody></table></div><div class="row" style="margin-top:20px"><strong>Total: ${money(cartTotal())}</strong><button class="btn" onclick="show('checkout')">Proceed to checkout</button></div></div>`;
+}
+function removeCart(index){if(index<0||index>=cart.length)return;cart.splice(index,1);save();updateCartCount();renderCart();toast("Removed from cart.");}
+function renderCheckout(){
+ const el=document.getElementById("checkoutContent"),items=cartItems();
+ if(!items.length){el.innerHTML=`<div class="empty"><div class="emoji">🛒</div>Your cart is empty.<br><button class="btn" style="margin-top:15px" onclick="show('marketplace')">Explore products</button></div>`;return;}
+ el.innerHTML=`<div class="panel"><p class="muted">Demo checkout only. No real payment will be collected.</p><div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th></tr></thead><tbody>${items.map(({p})=>`<tr><td>${esc(p.title)}</td><td>${money(p.price)}</td></tr>`).join("")}</tbody></table></div><div class="form-grid" style="margin-top:18px"><div class="form-group"><label for="buyerName">Full name</label><input class="field" id="buyerName" value="${esc(user?.name||"")}" placeholder="Your name" autocomplete="name"></div><div class="form-group"><label for="buyerEmail">Email</label><input class="field" id="buyerEmail" type="email" value="${esc(user?.email||"")}" placeholder="you@example.com" autocomplete="email"></div><div class="form-group full"><label for="orderNote">Order note (optional)</label><textarea class="field" id="orderNote" placeholder="Anything the seller should know?"></textarea></div></div><div class="row" style="margin-top:20px"><strong>Total: ${money(cartTotal())}</strong><button class="btn" onclick="placeOrder()">Place demo order</button></div></div>`;
+}
+function placeOrder(){
+ const items=cartItems();if(!items.length){toast("Your cart is empty.");return;}
+ const name=document.getElementById("buyerName")?.value.trim()||"",email=document.getElementById("buyerEmail")?.value.trim()||"";
+ if(!name||!/^\\S+@\\S+\\.\\S+$/.test(email)){toast("Enter your name and a valid email.");return;}
+ const order={id:Date.now(),name,email,note:document.getElementById("orderNote")?.value.trim()||"",items:items.map(x=>({...x.p})),total:cartTotal(),date:new Date().toLocaleString("en-IN"),status:"Demo order"};
+ orders.unshift(order);cart=[];if(!user)user={name,email};save();updateAccount();updateCartCount();toast("Demo order placed successfully.");show("purchases");
+}
+function renderPurchases(){
+ const el=document.getElementById("purchaseContent");
+ if(!user){el.innerHTML=`<div class="panel"><p>Please log in to view purchases.</p><button class="btn" onclick="show('auth')">Login / Signup</button></div>`;return;}
+ const mine=orders.filter(o=>String(o.email).toLowerCase()===String(user.email).toLowerCase());
+ if(!mine.length){el.innerHTML=emptyHTML("You have not purchased anything yet.","📚");return;}
+ el.innerHTML=mine.map(o=>`<div class="panel"><div class="row"><strong>Order #${String(o.id).slice(-7)}</strong><span class="badge-good">${esc(o.status||"Demo order")}</span></div><p class="muted">${esc(o.date)} · ${esc(o.email)}</p><ul>${(o.items||[]).map(p=>`<li>${esc(p.title)} · ${money(p.price)}</li>`).join("")}</ul><div class="row"><strong>Total: ${money(o.total)}</strong></div></div>`).join("");
+}
+function requireUser(){if(!user){toast("Please log in first.");show("auth");return false;}return true;}
+function startAddProduct(){if(!requireUser())return;["newTitle","newPrice","newIcon","newDescription"].forEach(id=>document.getElementById(id).value="");document.getElementById("newCategory").value="Templates";show("addProduct");}
+function addProduct(){
+ if(!requireUser())return;
+ const title=document.getElementById("newTitle").value.trim(),category=document.getElementById("newCategory").value,price=Number(document.getElementById("newPrice").value),icon=document.getElementById("newIcon").value.trim()||"📦",description=document.getElementById("newDescription").value.trim();
+ if(title.length<3){toast("Product title must be at least 3 characters.");return;}
+ if(!Number.isFinite(price)||price<0||price>100000){toast("Enter a valid price between ₹0 and ₹1,00,000.");return;}
+ if(description.length<5){toast("Please add a short product description.");return;}
+ const allowed=["Templates","Videos","eBooks","Design","Other"];if(!allowed.includes(category)){toast("Choose a valid category.");return;}
+ products.unshift({id:Date.now(),title,category,price:Math.round(price),icon,description,seller:user.name,sellerEmail:user.email});
+ save();toast("Product published successfully.");renderHome();show("seller");
+}
+function renderSeller(){
+ const stats=document.getElementById("sellerStats"),list=document.getElementById("sellerProducts"),welcome=document.getElementById("sellerWelcome");
+ if(!user){welcome.textContent="Sign in to manage your creator products.";stats.innerHTML="";list.innerHTML=`<div class="panel"><button class="btn" onclick="show('auth')">Login / Signup</button></div>`;return;}
+ welcome.textContent="Signed in as "+user.email;
+ const mine=products.filter(p=>String(p.sellerEmail||"").toLowerCase()===String(user.email).toLowerCase());
+ const sales=orders.flatMap(o=>(o.items||[]).map(p=>({...p,buyer:o.email}))).filter(p=>String(p.sellerEmail||"").toLowerCase()===String(user.email).toLowerCase());
+ const revenue=sales.reduce((s,p)=>s+Number(p.price||0),0);
+ stats.innerHTML=`<div class="stat"><strong>${mine.length}</strong><span>Your products</span></div><div class="stat"><strong>${sales.length}</strong><span>Demo sales</span></div><div class="stat"><strong>${money(revenue)}</strong><span>Demo revenue</span></div>`;
+ if(!mine.length){list.innerHTML=emptyHTML("You have not published any products yet.","🛠️");return;}
+ list.innerHTML=`<div class="panel"><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Action</th></tr></thead><tbody>${mine.map(p=>`<tr><td>${esc(p.icon)} ${esc(p.title)}</td><td>${esc(p.category)}</td><td>${money(p.price)}</td><td><button class="btn danger small" onclick="deleteOwnProduct(${Number(p.id)})">Delete</button></td></tr>`).join("")}</tbody></table></div></div>`;
+}
+function deleteOwnProduct(id){const p=products.find(x=>Number(x.id)===Number(id));if(!p||!user||String(p.sellerEmail).toLowerCase()!==String(user.email).toLowerCase()){toast("You can only delete your own products.");return;}if(!confirm("Delete this product?"))return;products=products.filter(x=>Number(x.id)!==Number(id));cart=cart.filter(x=>Number(x)!==Number(id));save();updateCartCount();renderSeller();toast("Product deleted.");}
+function renderAdmin(){
+ document.getElementById("adminStats").innerHTML=`<div class="stat"><strong>${products.length}</strong><span>Total products</span></div><div class="stat"><strong>${orders.length}</strong><span>Demo orders</span></div><div class="stat"><strong>${money(orders.reduce((s,o)=>s+Number(o.total||0),0))}</strong><span>Demo order value</span></div>`;
+ document.getElementById("adminProducts").innerHTML=products.length?`<div class="panel"><div class="table-wrap"><table><thead><tr><th>Product</th><th>Seller</th><th>Category</th><th>Price</th><th>Action</th></tr></thead><tbody>${products.map(p=>`<tr><td>${esc(p.icon)} ${esc(p.title)}</td><td>${esc(p.seller)}</td><td>${esc(p.category)}</td><td>${money(p.price)}</td><td><button class="btn danger small" onclick="adminDeleteProduct(${Number(p.id)})">Delete</button></td></tr>`).join("")}</tbody></table></div></div>`:emptyHTML("No products.");
+ document.getElementById("adminOrders").innerHTML=orders.length?`<div class="panel"><div class="table-wrap"><table><thead><tr><th>Order</th><th>Buyer</th><th>Date</th><th>Total</th></tr></thead><tbody>${orders.map(o=>`<tr><td>#${String(o.id).slice(-7)}</td><td>${esc(o.name)}<br><small class="muted">${esc(o.email)}</small></td><td>${esc(o.date)}</td><td>${money(o.total)}</td></tr>`).join("")}</tbody></table></div></div>`:emptyHTML("No orders yet.");
+}
+function adminDeleteProduct(id){if(!confirm("Delete this product from the demo marketplace?"))return;products=products.filter(p=>Number(p.id)!==Number(id));cart=cart.filter(x=>Number(x)!==Number(id));save();updateCartCount();renderAdmin();renderHome();toast("Product deleted.");}
+function login(){
+ const name=document.getElementById("authName").value.trim(),email=document.getElementById("authEmail").value.trim();
+ if(name.length<2||!/^\\S+@\\S+\\.\\S+$/.test(email)){toast("Enter your name and a valid email.");return;}
+ user={name,email:email.toLowerCase()};save();updateAccount();renderAuthStatus();toast("Welcome, "+name+"!");show("home");
+}
+function logout(){if(!user){toast("You are not logged in.");return;}user=null;save();updateAccount();renderAuthStatus();toast("Logged out successfully.");show("home");}
+function renderAuthStatus(){document.getElementById("authStatus").textContent=user?"Currently signed in as "+user.email:"You are currently signed out.";}
+function updateAccount(){const btn=document.getElementById("accountBtn");btn.textContent=user?"Account":"Login";btn.title=user?user.email:"Login or sign up";}
+function init(){
+ renderHome();renderMarketplace();updateCartCount();updateAccount();renderAuthStatus();
+ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view==="home"));
+}
+init();
+</script>
+</body>
+</html>
